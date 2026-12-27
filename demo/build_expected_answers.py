@@ -72,7 +72,6 @@ def compare():
             ("Ethernet ports", ["system_ethernet_ports"], ""), ("PoE ports", ["system_poe_ports"], ""),
             ("Maximum system power", ["system_power_max_w"], "W"),
             ("Operating temperature", ["system_operating_temp_min_c", "system_operating_temp_max_c"], "°C"),
-            ("Temperature condition", ["system_operating_temp_condition"], ""),
             ("Cooling", ["system_cooling"], ""), ("IP rating", ["system_ip_rating"], ""),
             ("Mounting", ["system_mounting"], "")]
     same_storage = cell(a, "system_storage_gb", unit="GB")
@@ -81,6 +80,10 @@ def compare():
     assert same_input == cell(b, "system_input_voltage_min_v", "system_input_voltage_max_v", unit="V")
     rows = [[name] + [cell(p, *columns, unit=unit, dash=" to " if "temp" in columns[0] else "–")
                       for p in (a, b)] for name, columns, unit in spec]
+    for row in rows:
+        if row[0] == "Operating temperature":
+            for i, p in enumerate((a, b), start=1):
+                row[i] += f", {value(p, 'system_operating_temp_condition').lower()}"
     return "\n\n".join([
         f"**The AIB-MN33-S1 is a possible replacement, but not a drop-in one.** It is "
         f"{value(b, 'lifecycle_status')} and rated for more AI performance, with half the memory "

@@ -15,7 +15,7 @@ def add_flags(products, sheets, config):
         if v.get("module_ai_tops_base") is not None and not re.search(
                 r"dense|sparse", v.get("module_ai_tops_basis", ""), re.I):
             product.flags.append("The datasheet does not say whether the TOPS figure is dense or sparse.")
-        if v.get("product_type_basis") == "derived" and "module_name" not in v:
+        if v.get("product_type") != "Module" and "module_name" not in v:
             product.flags.append("The exact module is not stated, only the module family.")
         if "/" in v.get("system_cooling", ""):
             product.flags.append(f"Cooling is printed as {v['system_cooling']}, so it is not always fanless.")

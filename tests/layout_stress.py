@@ -56,6 +56,8 @@ def table_values(products):
 def main():
     config = load_config()
     paths = sorted((ROOT / "datasheets").glob("*.pdf"))
+    if not paths:
+        raise SystemExit("Put the PDFs in datasheets/ first (unzip fde-datasheets.zip).")
     original = table_values(build_products(paths, config)[0])
     sheets = [read_datasheet(p, config["rules"]["layout"]) for p in paths]
     print(f"{len(original)} table values in the original run\n")

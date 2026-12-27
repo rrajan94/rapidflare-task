@@ -72,8 +72,7 @@ We've been using the Seeed reComputer Industrial J2012. Could the Aetina AIB-MN3
 | Ethernet ports | 2 (p1) | 3 (p1) |
 | PoE ports | 1 (p1) | 2 (p1) |
 | Maximum system power | not stated | 78 W (p1) |
-| Operating temperature | -20 to 60 °C (p1) | -25 to 80 °C (p1) |
-| Temperature condition | Requires airflow (p1) | Depends on power mode (p1) |
+| Operating temperature | -20 to 60 °C (p1), requires airflow | -25 to 80 °C (p1), depends on power mode |
 | Cooling | Fanless (p1) | not stated |
 | IP rating | IP40 (p2) | not stated |
 | Mounting | Desktop, DIN rail, Wall mount, VESA (p2) | not stated |
