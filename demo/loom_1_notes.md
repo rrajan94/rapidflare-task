@@ -31,6 +31,8 @@ Say it in your own words. Each part stands alone, so you can record it in pieces
 > I started by going through all 20 datasheets. The layout turned out to be simple: a title, a short description, and one table. The hard part is what the numbers mean.
 >
 > Here is an example. The description of the Orin NX says 10 to 40 watts. The table shows that 40 watts is only for Super mode. In base mode it stops at 25. If you copy the first line, you give a customer the wrong picture. That shaped the catalog: base and Super mode have separate columns.
+>
+> Another one is the IGX Orin 700. It says 1,705 TOPS. That number looked too high, so I flagged it and didn't guess. The datasheet doesn't say if it includes the extra graphics card.
 
 **1:15 The pipeline** *(show the diagram, then run the command)*
 > It is one command. It reads each PDF and keeps the page number of every row. A config file matches each label to a column, so no product values are written in the code. Then it turns text like "12 to 24 volts" into two numbers.

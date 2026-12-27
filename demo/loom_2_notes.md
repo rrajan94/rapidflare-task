@@ -44,6 +44,8 @@ Query 3 (filter) is the spare. Use it if you have time, or if query 2 runs short
 > This one is for your Sales team. A customer describes a project, not a part number. A vision system on a train, four GMSL cameras, 24 volts, no fan.
 >
 > It recommends the Vecow EAC-2100 and gives the reasons. It has four GMSL inputs, takes 9 to 50 volts, and has no fan. The datasheet also lists EN 50155, the railway standard for electronic equipment. It also gives the limits. The AI performance is modest, so the customer should test their workload first.
+>
+> The datasheet lists this as active. Datasheets can go out of date, so Sales should confirm availability before you order.
 
 **3:35 Query 5**
 > And this may be the most important one. "What is the price and lead time for 100 units?"
