@@ -7,7 +7,7 @@
 | Hand-read values (`tests/verification_set.csv`), all 20 PDFs | 212 of 212 correct, including 21 cells that must be blank |
 | Sources records found on their cited page by a second PDF library (pypdf, one-off check) | 786 of 786 |
 | Table rows present in Sources | 466 of 466 |
-| Facts that appear only in a description and reached their own column | roughly half: 29 captured, at least 29 not (hand count) |
+| Facts that appear only in a description and reached their own column | roughly half: 29 captured, at least 29 not (counted with Claude) |
 
 **Do not read this as "the parser is 100% accurate on datasheets".** All 20 PDFs share one clean template. The expected values were read from page images, not from the pipeline output, but the same AI assistant did both, so a person should spot-check them. The check covers 191 of the 636 catalog values (30%), plus 21 cells that must be blank.
 

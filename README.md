@@ -41,7 +41,7 @@ To check it:
 
 ```bash
 python -m pytest                  # tests; two are skipped if datasheets/ is missing
-python tests/check_accuracy.py    # compares the catalog with values read by hand
+python tests/check_accuracy.py    # compares the catalog with values read from the page images
 ```
 
 ## How it works
@@ -127,7 +127,7 @@ Run `python tests/check_accuracy.py` for the result per attribute.
 
 ## Where extraction fell short
 
-1. **About half of the facts that appear only in a description have no column.** By hand count, 29 were captured and at least 29 were not. Examples: ECC memory, RS-232/422/485, PCIe Gen5, functional safety. They can be read in the `description` column but not filtered.
+1. **About half of the facts that appear only in a description have no column.** By a count done with Claude, 29 were captured and at least 29 were not. Examples: ECC memory, RS-232/422/485, PCIe Gen5, functional safety. They can be read in the `description` column but not filtered.
 2. **The number of network links is lost.** 4 x 25GbE and 1 x 25GbE both show as 25.
 3. **One TOPS basis column covers two modes.** For Orin NX 16GB and Orin Nano 8GB it describes only the Super figure. For AGX Orin 32GB it describes only the base figure.
 4. **A new CPU or GPU name in a description would be missed without a warning**, because the patterns use a list of known names.
