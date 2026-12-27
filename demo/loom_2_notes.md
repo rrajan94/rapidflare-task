@@ -4,7 +4,7 @@
 
 ## Before you record
 
-- Run all five queries in the Claude Project first, and paste the real answers into `demo_queries.md`.
+- Paste the latest `agent_instructions.md` into the Claude Project, then run the queries again. The first run is saved in `demo_queries.md`.
 - Have a **new chat** ready for each query, with the text copied. Have the Orin NX and Vecow PDFs open.
 - Running a query live can take a while. Either cut the wait, or show a chat you ran earlier and say so.
 - If a real answer differs from the script, **change the script**. Say only what is on the screen.
@@ -18,8 +18,8 @@
 | 0:35–1:25 | Query 1: a value, and the page it came from | Chat, then the PDF |
 | 1:25–2:25 | Query 2: a replacement question | Chat |
 | 2:25–3:35 | Query 4: a real project | Chat, then the PDF |
-| 3:35–4:10 | Query 5: when it does not know | Chat |
-| 4:10–5:00 | Why this and not a generic chatbot, and the next step | Camera |
+| 3:35–4:00 | Query 5: when it does not know | Chat |
+| 4:00–5:10 | Why this and not a generic chatbot, and the next step | Camera |
 
 Query 3 (filter) is the spare. Use it if you have time, or if query 2 runs short.
 
@@ -50,16 +50,17 @@ Query 3 (filter) is the spare. Use it if you have time, or if query 2 runs short
 >
 > The datasheets don't say, so it doesn't guess. It says so, and suggests asking your Sales team. On your website, we would agree with you where that question should go.
 
-**4:10 Why us**
+**4:00 Why us**
 > You are also looking at a generic chatbot. Here is the difference. Before our assistant answers anything, we turn your datasheets into one checked table. That is why it can keep the two power modes apart, notice an end-of-life product, show you the page, and tell you when the answer isn't there.
 >
-> We checked 212 values in that table against the datasheets, and all of them matched. That checks the data, not every answer, so each fact also shows its page. **[Real result: "On these five questions, it got X right."]** There are still limits. Today it covers 20 products, it doesn't know prices or stock, and new datasheet formats need some setup.
+> We checked 212 values in that table against the datasheets, and all of them matched. That checks the data, not every answer, so each fact also shows its page. When we ran these five questions, every answer reached the right product or value. One of them miscounted how many modules it had checked, so we added a rule for that. There are still limits. Today it covers 20 products, it doesn't know prices or stock, and new datasheet formats need some setup.
 >
 > As a next step, could you send us 20 real questions from your inbox? We'll run them and show you which ones it can answer, and which still need an engineer. Thank you.
 
 ## Proof to have ready
 
-- **[One real answer that shows a page reference, as a screenshot]**
+- Your chat with the five real answers, open at query 1, with the Orin NX PDF next to it.
+- Real run: 5 of 5 reached the right product or value. One answer said 11 modules instead of 12.
 - 212 of 212 checked values correct, across all 20 datasheets.
 
 **Optional, and stronger:** ask a generic chatbot query 1 or 5 before you record, and show what it really said, even if it did well. Do not claim it fails unless you saw it.

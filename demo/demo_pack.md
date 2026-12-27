@@ -27,7 +27,7 @@ Website customers are the main users. Their Sales team can use the same assistan
 
 Start a new chat for each one. The answers below come from the catalog; the full versions with sources are in [demo_queries.md](demo_queries.md).
 
-> **TO DO before sharing: run the five queries and add the assistant's real answers to `demo_queries.md`. If one differs from the answer below, change this page or the assistant's instructions.**
+**We ran all five on 27 December 2026.** Every answer reached the right product or value. One contained a small mistake: query 3 said it had checked 11 modules, and there are 12. We have since added a rule about counting. The assistant can word things differently each time, so run the queries again before the call.
 
 **1. Find a value** *(website customer)*
 "How much power does the Jetson Orin NX 16GB draw, and does Super mode change that?"

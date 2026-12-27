@@ -2,7 +2,7 @@
 
 Five queries, each a different type. Run each in a **new chat** in the Claude Project (setup is in `agent_instructions.md`).
 
-The expected answers are computed from `output/catalog.xlsx` by `demo/build_expected_answers.py`, not written by hand. "p1" means page 1 of the PDF listed under Sources.
+The expected answers are computed from `output/catalog.xlsx` by `demo/build_expected_answers.py`, not written by hand. The actual answers were copied from a screenshot of the first run. In that run all five queries were asked one after another in the same chat. "p1" means page 1 of the PDF listed under Sources.
 
 ---
 
@@ -37,9 +37,18 @@ This is the module only, not a complete system.
 
 ### Actual agent answer
 
-> **TO DO: paste the agent's real answer here after running the query.**
+**Date run:** 27 December 2026, in the Claude Project. **Matches the expected answer?** Yes. Every value and the page match.
+
+> Yes. The Jetson Orin NX 16GB is rated at 10–25 W in base mode, and Super mode raises the maximum to 40 W. The 10 W minimum stays the same.
 >
-> Date run: ____  Model: ____  Matches the expected answer? ____  What was off: ____
+> | Mode | Module power | Max AI performance |
+> |---|---|---|
+> | Base | 10–25 W | 100 TOPS |
+> | Super | 10–40 W | 157 TOPS (INT8) |
+>
+> All figures: [NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf, p1]
+>
+> These figures are for the module only, so a complete system built around it will have its own power rating. The datasheet does not say whether the TOPS figures are dense or sparse.
 
 ---
 
@@ -86,9 +95,34 @@ We've been using the Seeed reComputer Industrial J2012. Could the Aetina AIB-MN3
 
 ### Actual agent answer
 
-> **TO DO: paste the agent's real answer here after running the query.**
+**Date run:** 27 December 2026, in the Claude Project. **Matches the expected answer?** Yes. Every value and page match.
+
+> Possibly, but not as a drop-in replacement. The AIB-MN33-S1 is Active and has higher rated AI performance, but it has half the memory, lower shock and vibration ratings, and no stated enclosure or mounting. The J2012 is EOL.
 >
-> Date run: ____  Model: ____  Matches the expected answer? ____  What was off: ____
+> | | reComputer Industrial J2012 | AIB-MN33-S1 |
+> |---|---|---|
+> | Lifecycle | **EOL** [S p2] | Active [A p1] |
+> | Module | Jetson Xavier NX 16GB [S p2] | Jetson Orin NX 8GB [A p2] |
+> | AI performance | Base: 21 TOPS; Super: not stated [S p2] | Base: 70 TOPS; Super: 117 TOPS [A p2] |
+> | Memory | 16 GB [S p1] | 8 GB [A p1] |
+> | Input voltage | 12–24 V [S p1] | 12–24 V [A p1] |
+> | Max system power | not stated | 78 W [A p1] |
+> | Mounting | Desktop, DIN rail, wall, VESA [S p2] | not stated |
+> | Build | Fanless [S p1], IP40 [S p2] | Described as a carrier board plus module [A p1]; enclosure, cooling and IP rating not stated |
+> | Operating temperature | -20 to 60 °C, requires airflow [S p1] | -25 to 80 °C, depends on power mode [A p1] |
+> | Shock / vibration | 50G, 11 ms / 3 Grms [S p2] | 10G, 11 ms / 1 Grms [A p2] |
+> | Ethernet and PoE | 2 ports, 1 with PoE (802.3af) [S p1]* | 3 ports, 2 with PoE (802.3af), 30 W total [A p1] |
+> | Digital I/O | 8 channels (4 in, 4 out) [S p1] | 7 channels, in/out split not stated [A p1] |
+>
+> S = Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf
+> A = Aetina_AIB_MN33_S1_datasheet.pdf
+> *The J2012 datasheet lists PoE as "Yes" in its table but as optional in its description, so check your unit.
+>
+> Both have 128 GB storage, 2 MIPI camera inputs, 1 CAN port, 1 serial port and HDMI [S p1; A p1], plus Wi-Fi/Bluetooth and 5G [S p2; A p2].
+>
+> The Aetina could suit you if your software fits in 8 GB and you can provide the enclosure, mounting and cooling. The TOPS comparison is approximate because neither datasheet says whether its figure is dense or sparse. The listed software also differs, JetPack 5.1.3 [S p2] versus JetPack 6.2 [A p1], so test your application before switching.
+>
+> How much memory does your application use today?
 
 ---
 
@@ -131,9 +165,36 @@ Which modules have at least 32 GB of memory, at least 200 TOPS, and stay at or u
 
 ### Actual agent answer
 
-> **TO DO: paste the agent's real answer here after running the query.**
+**Date run:** 27 December 2026, in the Claude Project. **Matches the expected answer?** Yes for the two matches and every specification. **One mistake:** it says "11 modules", but the catalog has 12, and the answer's own lists add up to 12.
+
+> Two of the 11 modules in the catalog meet all three requirements: the Jetson AGX Orin 64GB and the Jetson AGX Orin 32GB.
 >
-> Date run: ____  Model: ____  Matches the expected answer? ____  What was off: ____
+> **Matches**
+>
+> | Module | Memory (≥ 32 GB) | AI performance (≥ 200 TOPS) | Maximum module power (≤ 60 W) | Source |
+> |---|---|---|---|---|
+> | Jetson AGX Orin 64GB | 64 GB | 275 TOPS (INT8, sparse) | 60 W | [NVIDIA_Jetson_AGX_Orin_64GB[…] *(cut off in the screenshot)* p1] |
+> | Jetson AGX Orin 32GB, base mode | 32 GB | 200 TOPS (INT8, sparse) | 40 W | [NVIDIA_Jetson_AGX_Orin_32GB[…] *(cut off in the screenshot)* p1] |
+> | Jetson AGX Orin 32GB, Super mode | 32 GB | 241 TOPS (basis not stated) | 60 W | same datasheet, p1 |
+>
+> The 32GB module meets the memory and base TOPS limits exactly. Lifecycle status is not stated for either module.
+>
+> **Near misses**
+>
+> | Module | Memory | AI performance | Maximum module power | Fails on | Source |
+> |---|---|---|---|---|---|
+> | Jetson T4000 | 64 GB | 600 TOPS | 70 W | Power, by 10 W | [NVIDIA_Jetson_T4[…] *(cut off in the screenshot)* |
+> | Jetson AGX Orin Industrial | 64 GB | 248 TOPS | 75 W | Power, by 15 W | [NVIDIA_Jetson_AG[…] *(cut off in the screenshot)* p1] |
+> | Jetson AGX Thor T5000 | 128 GB | 1,035 TOPS | 130 W | Power, by 70 W | [NVIDIA_Jetson_AG[…] *(cut off in the screenshot)* p1] |
+> | Jetson AGX Xavier 32GB | 32 GB | 32 TOPS | 30 W | TOPS, by 168 | [NVIDIA_Jetson_AG[…] *(cut off in the screenshot)* p1] |
+>
+> The datasheets for these four do not say whether TOPS is dense or sparse, so comparing them with the matches is approximate. The power and TOPS gaps are calculated from the figures shown.
+>
+> **TOPS not stated:** The IGX T5000 lists FP4 performance but no TOPS figure. It is ruled out anyway by its 130 W maximum [NVIDIA_IGX_T5000_datasheet.pdf, p1].
+>
+> The other five modules (Jetson Nano, TX2, Orin Nano 8GB, Orin NX 16GB and Xavier NX 16GB) have 16 GB or less [p1 of each module's datasheet]. The TX2 is also EOL.
+>
+> These power figures cover the module only, not a complete system.
 
 ---
 
@@ -172,9 +233,38 @@ I'm putting a vision system on a train. It has four GMSL cameras, runs from 24 V
 
 ### Actual agent answer
 
-> **TO DO: paste the agent's real answer here after running the query.**
+**Date run:** 27 December 2026, in the Claude Project. **Matches the expected answer?** Yes. Every value and page match.
+
+> I recommend the **Vecow EAC-2100**. It is the only product in the catalog that lists GMSL camera inputs, and it meets all three of your requirements.
 >
-> Date run: ____  Model: ____  Matches the expected answer? ____  What was off: ____
+> | Your need | EAC-2100 | Source |
+> |---|---|---|
+> | Four GMSL cameras | 4 GMSL inputs, described as GMSL2 with Fakra-Z connectors | [V p1] |
+> | 24 V supply | 9–50 V input | [V p1] |
+> | No fan | Fanless | [V p1] |
+> | Use on a train | Lists railway as an application | [V p2] |
+> | | Certifications: CE, FCC, EN50155, EN50121-3-2 | [V p1] |
+> | Mounting | Wall mount or DIN rail | [V p2] |
+> | Lifecycle | Active | [V p1] |
+>
+> V = Vecow_EAC_2100_datasheet.pdf
+>
+> **Trade-offs**
+>
+> - **AI performance:** It is rated at 21 TOPS, and the datasheet does not say whether that is dense or sparse [V p2]. Test your vision model on it first.
+> - **Memory and storage:** It has 8 GB of memory and 16 GB of onboard storage [V p1]. If you plan to record video, check whether that is enough.
+> - **Temperature:** The range is -20 to 65 °C, depending on power mode [V p1].
+>
+> **Not stated in the datasheet**
+>
+> - The exact module. Only the Jetson Xavier NX family is named.
+> - Maximum system power, IP rating and supported software version.
+>
+> Before ordering, ask Vecow to confirm that your camera models are supported, and check that the listed certifications cover your rail operator's requirements.
+>
+> **Alternative:** I don't have a real one to offer. The datasheets for the other systems and kits don't state GMSL inputs, so I can't confirm that any of them would work with your cameras.
+>
+> What will the system need to detect, and at what resolution and frame rate per camera? That will show whether 21 TOPS and 8 GB are likely to be a concern.
 
 ---
 
@@ -206,6 +296,16 @@ For reference, the only price in the catalog is for Jetson Orin Nano Super Devel
 
 ### Actual agent answer
 
-> **TO DO: paste the agent's real answer here after running the query.**
+**Date run:** 27 December 2026, in the Claude Project. **Matches the expected answer?** Yes. It gives no price or lead time and does not guess.
+
+> The catalog doesn't contain a price or lead time for the Jetson AGX Orin 64GB, or any volume pricing. Please ask NVIDIA Marketplace Sales for a quote on 100 units.
 >
-> Date run: ____  Model: ____  Matches the expected answer? ____  What was off: ____
+> The datasheet also doesn't state a part number or lifecycle status, so ask Sales to confirm:
+>
+> - Unit price at 100 units, and the lead time
+> - The exact part number
+> - Lifecycle status and how long it will be available
+>
+> To identify the product in your request, you can describe it as the NVIDIA Jetson AGX Orin 64GB module, with 64 GB LPDDR5 memory and a 699-pin connector, 100 × 87 mm [NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, p1].
+>
+> Would you like me to draft the quote request?

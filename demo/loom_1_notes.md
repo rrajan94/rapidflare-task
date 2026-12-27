@@ -49,7 +49,7 @@ Say it in your own words. Each part stands alone, so you can record it in pieces
 >
 > Second, the catalog. About half of the facts that appear only in the description have no column, for example ECC memory or the serial port types. And one column for the TOPS basis covers two modes. I would move performance to its own sheet, with one row per mode.
 >
-> Third, the agent. In testing, its comparison table was too long, and it suggested using a slot for video storage, which the datasheet never says. I changed the instructions: at most 12 rows, and never say what a port is for unless it is stated. **[Add one thing you saw when you ran the real queries.]**
+> Third, the agent. In testing, its comparison table was too long, and it suggested using a slot for video storage, which the datasheet never says. I changed the instructions: at most 12 rows, and never say what a port is for unless it is stated. And in the real run, one answer said it checked 11 modules. There are 12. The products it picked were right, but I added a rule to count with code.
 
 **4:20 Automation**
 > If I did this for many companies, I would automate four things.

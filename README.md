@@ -123,6 +123,8 @@ Run `python tests/check_accuracy.py` for the result per attribute.
 
 **The agent** was tested separately, before the demo. In a dry run with five demo queries and seven trick questions, 10 of 12 replies were clean, two had minor problems, and none contained a wrong or invented fact. Claude agents did the answering and the grading, so this is not independent either. See [notes/agent_dry_run.md](notes/agent_dry_run.md).
 
+**The real demo run**, in a Claude Project: all five answers reached the right product or value, and every specification matched the catalog. One answer miscounted, saying "11 modules" when there are 12. The full answers are in [demo/demo_queries.md](demo/demo_queries.md).
+
 ## Where extraction fell short
 
 1. **About half of the facts that appear only in a description have no column.** By hand count, 29 were captured and at least 29 were not. Examples: ECC memory, RS-232/422/485, PCIe Gen5, functional safety. They can be read in the `description` column but not filtered.

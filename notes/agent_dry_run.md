@@ -21,3 +21,11 @@ This is a development test, **not** the demo result. The demo answers in `demo/d
 | Replacement answer left out maximum power | Replacement questions must cover lifecycle, input voltage, power and mounting |
 
 The last change was made after round 2 and has not been re-tested.
+
+## The real run
+
+On 27 December 2026 the five demo queries were run in the Claude Project, in one chat. The answers are in `demo/demo_queries.md`. All five reached the right product or value.
+
+One answer had a mistake: query 3 said "11 modules" when the catalog has 12. Its own lists added up to 12. Change made: count with code, and make sure the listed products add up to the number stated.
+
+After the change, Claude agents answered the filter query twice more and one new counting question ("which products run from 24 V?"). All three gave the right count and the right products. One left out a small caution about how a TOPS figure is measured. The Claude Project itself has not been re-run with the new rule.
