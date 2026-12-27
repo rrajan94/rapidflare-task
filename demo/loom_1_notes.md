@@ -6,8 +6,7 @@
 
 - Open these tabs, in order: one partner datasheet PDF, the README diagram, a terminal, `catalog.xlsx`, `config/attributes.yaml`, the Claude Project, `notes/known_issues.md`.
 - Run the pipeline once so you know it works. Make the text large.
-- Check the Neousys and Orin NX values yourself, so you can say you checked them.
-- Fill in every **[bracket]**. Do not record with one still open.
+- The script does not say you checked values by hand. Add that only if you did.
 
 ## Bullets
 
@@ -61,5 +60,5 @@ Say it in your own words. Each part stands alone, so you can record it in pieces
 ## If they ask
 
 - **Why no positions-based reader now?** These PDFs did not need it, and I preferred to spend the time on meaning and checking.
-- **Is 212 out of 212 believable?** On this template, yes. The check covers about 30 percent of the values, and Claude read the expected values from the page images, so I also checked **[number]** by hand.
+- **Is 212 out of 212 believable?** On this template, yes. The check covers about 30 percent of the values, and Claude read the expected values from the page images, so it is not fully independent. A second PDF library also found all 786 source records on the pages they cite.
 - **Why Excel and not a database?** The brief asks for it, Sales can open it, and the agent can read it. For thousands of products I would move to a database.
