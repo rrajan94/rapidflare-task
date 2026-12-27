@@ -1,0 +1,56 @@
+# Units, layout and caution rules. No product values belong in this file.
+
+layout:
+  table_header: [Spec type, Attribute, Value]   # how a specification table is recognised
+  description_ends_at: Specifications           # heading that follows the description
+
+# Product type: Device Type wording -> catalog wording, and the letter used in applies_to
+product_types:
+  System-on-Module: Module
+  Developer Kit: Developer kit
+  Board Kit: Board kit
+type_when_only_manufacturer_is_given: Partner system
+type_letter: {Module: M, Developer kit: K, Board kit: K, Partner system: P}
+
+# Each unit as printed -> [catalog unit, multiply by]
+units:
+  TOPS: [TOPS, 1]
+  TFLOPS: [TFLOPS, 1]
+  GFLOPS: [TFLOPS, 0.001]
+  GB: [GB, 1]
+  TB: [GB, 1000]
+  GB/s: [GB/s, 1]
+  W: [W, 1]
+  V: [V, 1]
+  VDC: [V, 1]
+  mm: [mm, 1]
+  cm: [mm, 10]
+  g: [g, 1]
+  kg: [g, 1000]
+  °C: [°C, 1]
+  C: [°C, 1]
+  GbE: [Gb/s, 1]
+  Gb/s: [Gb/s, 1]
+  '%': ['%', 1]
+
+# Words copied into the "qualifier" column of Sources when they appear next to a value
+qualifiers: [up to, typical, Super mode, dense, sparse, without dGPU, non-condensing, optional]
+
+# Cautions raised when the description matches. {0} is group 1 of the pattern.
+description_flags:
+  - pattern: 'with dGPU support.*TOPS'
+    message: 'The TOPS figure is printed next to "dGPU support", and the datasheet does not say whether it includes a dGPU.'
+  - pattern: 'PoE opt\b'
+    message: 'PoE conflict: the table says Yes, the description says optional ("PoE opt").'
+  - pattern: 'compatible with all (.+?) modules'
+    message: 'The table lists one module family, but the description says the carrier is compatible with all {0} modules.'
+  - pattern: 'carrier board \+'
+    message: 'The description calls this a carrier board plus module. No enclosure is stated.'
+  - pattern: 'extended temp'
+    message: 'The description says "extended temp" but no operating range is given.'
+  - pattern: '(over \d+x \w+ \w+ AI compute)'
+    message: 'Marketing claim "{0}" has no stated basis.'
+  - pattern: 'separate SKU from (.+?) \(P/N'
+    message: 'The description also prints the part number of a different product ({0}). It is not used here.'
+  - pattern: '(Wi-Fi \w+)'
+    message: 'The description says {0}. Bluetooth is not mentioned.'

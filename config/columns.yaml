@@ -1,0 +1,612 @@
+# Catalog columns, in sheet order.
+# applies_to: M = module, K = developer kit or board kit, P = partner system
+
+# --- Identity ---
+- name: product_name
+  group: 'Identity'
+  unit: ''
+  type: text
+  applies_to: MKP
+  question: 'Which product is this?'
+- name: vendor
+  group: 'Identity'
+  unit: ''
+  type: text
+  applies_to: MKP
+  question: 'Who makes it?'
+  rule: 'Manufacturer row, or the first word of Compute Platforms for NVIDIA PDFs.'
+- name: product_line
+  group: 'Identity'
+  unit: ''
+  type: text
+  applies_to: P
+  question: 'Which series is it in?'
+- name: product_type
+  group: 'Identity'
+  unit: ''
+  type: category
+  applies_to: MKP
+  question: 'Do I need a module, a kit or a finished system?'
+- name: product_type_basis
+  group: 'Identity'
+  unit: ''
+  type: category
+  applies_to: MKP
+  question: 'Did the datasheet say so, or did our rule?'
+  rule: '"stated" = the PDF has a Device Type row. "derived" = our rule: a Manufacturer row and no Device Type row means Partner system.'
+- name: part_number
+  group: 'Identity'
+  unit: ''
+  type: text
+  applies_to: MKP
+  question: 'What do I order?'
+- name: lifecycle_status
+  group: 'Identity'
+  unit: ''
+  type: category
+  applies_to: MKP
+  question: 'Is it safe to design in?'
+  rule: 'Blank does not mean active.'
+- name: lifecycle_until_year
+  group: 'Identity'
+  unit: 'year'
+  type: integer
+  applies_to: MKP
+  question: 'How long will it be available?'
+- name: price_usd
+  group: 'Identity'
+  unit: 'USD'
+  type: number
+  applies_to: MKP
+  question: 'What does it cost?'
+- name: compute_platform
+  group: 'Identity'
+  unit: ''
+  type: category
+  applies_to: MKP
+  question: 'Jetson or IGX?'
+- name: description
+  group: 'Identity'
+  unit: ''
+  type: text
+  applies_to: MKP
+  question: 'What is it, in the datasheet''s own words?'
+
+# --- Module: what it is and how fast ---
+- name: module_family
+  group: 'Module: what it is and how fast'
+  unit: ''
+  type: text
+  applies_to: MKP
+  question: 'Which systems use Orin NX?'
+- name: module_name
+  group: 'Module: what it is and how fast'
+  unit: ''
+  type: text
+  applies_to: KP
+  question: 'Exactly which module is inside?'
+  rule: 'Blank when the PDF names only the module family.'
+- name: module_ai_tops_base
+  group: 'Module: what it is and how fast'
+  unit: 'TOPS'
+  type: number
+  applies_to: MKP
+  question: 'Is it fast enough for my AI workload?'
+  rule: 'Base mode only. Check module_ai_tops_basis before comparing: dense and sparse figures are not like for like.'
+- name: module_ai_tops_super
+  group: 'Module: what it is and how fast'
+  unit: 'TOPS'
+  type: number
+  applies_to: MKP
+  question: 'What does Super mode add?'
+  rule: 'Super mode only. Blank means the PDF gives no Super figure.'
+- name: module_ai_tops_basis
+  group: 'Module: what it is and how fast'
+  unit: ''
+  type: text
+  applies_to: MKP
+  question: 'Can I compare these two TOPS figures?'
+  rule: 'Text as printed. Blank means the PDF does not say dense or sparse.'
+- name: module_ai_fp4_tflops
+  group: 'Module: what it is and how fast'
+  unit: 'TFLOPS'
+  type: number
+  applies_to: MKP
+  question: 'How fast are the Thor products?'
+  rule: 'FP4 TFLOPS are not TOPS. Never compare the two columns.'
+- name: module_ai_fp4_basis
+  group: 'Module: what it is and how fast'
+  unit: ''
+  type: text
+  applies_to: MKP
+  question: 'Is the FP4 figure sparse?'
+- name: module_fp32_tflops_base
+  group: 'Module: what it is and how fast'
+  unit: 'TFLOPS'
+  type: number
+  applies_to: MKP
+  question: 'How much general GPU compute?'
+- name: module_fp32_tflops_super
+  group: 'Module: what it is and how fast'
+  unit: 'TFLOPS'
+  type: number
+  applies_to: MKP
+  question: 'How much general GPU compute? (in Super mode)'
+- name: module_fp16_tflops
+  group: 'Module: what it is and how fast'
+  unit: 'TFLOPS'
+  type: number
+  applies_to: MKP
+  question: 'How fast are older modules with no TOPS?'
+- name: module_gpu_architecture
+  group: 'Module: what it is and how fast'
+  unit: ''
+  type: category
+  applies_to: MKP
+  question: 'Which GPU generation?'
+- name: module_cuda_cores
+  group: 'Module: what it is and how fast'
+  unit: 'count'
+  type: integer
+  applies_to: MKP
+  question: 'How do two GPUs compare?'
+- name: module_tensor_cores
+  group: 'Module: what it is and how fast'
+  unit: 'count'
+  type: integer
+  applies_to: MKP
+  question: 'How do two GPUs compare?'
+- name: module_nvdla_engines
+  group: 'Module: what it is and how fast'
+  unit: 'count'
+  type: integer
+  applies_to: MKP
+  question: 'Does it have a separate AI accelerator?'
+- name: module_cpu_cores
+  group: 'Module: what it is and how fast'
+  unit: 'count'
+  type: integer
+  applies_to: MKP
+  question: 'Is the CPU big enough?'
+- name: module_cpu_type
+  group: 'Module: what it is and how fast'
+  unit: ''
+  type: text
+  applies_to: MKP
+  question: 'Which CPU does it use?'
+
+# --- Module: memory, power, thermal, fit ---
+- name: module_memory_gb
+  group: 'Module: memory, power, thermal, fit'
+  unit: 'GB'
+  type: number
+  applies_to: MKP
+  question: 'Will my model fit?'
+- name: module_memory_type
+  group: 'Module: memory, power, thermal, fit'
+  unit: ''
+  type: category
+  applies_to: MKP
+  question: 'Which memory type?'
+- name: module_memory_bandwidth_base_gbps
+  group: 'Module: memory, power, thermal, fit'
+  unit: 'GB/s'
+  type: number
+  applies_to: MKP
+  question: 'Is memory a bottleneck?'
+- name: module_memory_bandwidth_super_gbps
+  group: 'Module: memory, power, thermal, fit'
+  unit: 'GB/s'
+  type: number
+  applies_to: MKP
+  question: 'Is memory a bottleneck? (in Super mode)'
+- name: module_power_base_min_w
+  group: 'Module: memory, power, thermal, fit'
+  unit: 'W'
+  type: number
+  applies_to: MK
+  question: 'Does it fit my power budget?'
+- name: module_power_base_max_w
+  group: 'Module: memory, power, thermal, fit'
+  unit: 'W'
+  type: number
+  applies_to: MK
+  question: 'Does it fit my power budget?'
+- name: module_power_super_min_w
+  group: 'Module: memory, power, thermal, fit'
+  unit: 'W'
+  type: number
+  applies_to: MK
+  question: 'What does Super mode cost in power?'
+- name: module_power_super_max_w
+  group: 'Module: memory, power, thermal, fit'
+  unit: 'W'
+  type: number
+  applies_to: MK
+  question: 'What does Super mode cost in power?'
+- name: module_max_ttp_temp_c
+  group: 'Module: memory, power, thermal, fit'
+  unit: '°C'
+  type: number
+  applies_to: MK
+  question: 'What must my cooling design hold?'
+  rule: 'Module limit. Not the same as device operating temperature.'
+- name: module_max_junction_temp_c
+  group: 'Module: memory, power, thermal, fit'
+  unit: '°C'
+  type: number
+  applies_to: MK
+  question: 'What must my cooling design hold? (at the chip)'
+  rule: 'Chip limit. Not the same as device operating temperature.'
+- name: module_form_factor
+  group: 'Module: memory, power, thermal, fit'
+  unit: ''
+  type: text
+  applies_to: MK
+  question: 'Does it fit my carrier board?'
+- name: module_connector_pins
+  group: 'Module: memory, power, thermal, fit'
+  unit: 'pins'
+  type: integer
+  applies_to: MK
+  question: 'Does it fit my carrier board? (filterable)'
+- name: module_length_mm
+  group: 'Module: memory, power, thermal, fit'
+  unit: 'mm'
+  type: number
+  applies_to: MK
+  question: 'How big is the module? (order as printed)'
+  rule: 'First number printed in the form factor.'
+- name: module_width_mm
+  group: 'Module: memory, power, thermal, fit'
+  unit: 'mm'
+  type: number
+  applies_to: MK
+  question: 'How big is the module? (order as printed)'
+  rule: 'Second number printed in the form factor.'
+
+# --- System: ports ---
+- name: system_ethernet_ports
+  group: 'System: ports'
+  unit: 'count'
+  type: integer
+  applies_to: KP
+  question: 'How many cameras or devices can I connect?'
+- name: max_ethernet_speed_gbps
+  group: 'System: ports'
+  unit: 'Gb/s'
+  type: number
+  applies_to: MKP
+  question: 'Is the network fast enough?'
+  rule: 'Fastest single link. The number of links is not included.'
+- name: system_sfp_qsfp_ports
+  group: 'System: ports'
+  unit: 'count'
+  type: integer
+  applies_to: KP
+  question: 'Does it take fibre?'
+- name: system_has_poe
+  group: 'System: ports'
+  unit: ''
+  type: yes_or_blank
+  applies_to: KP
+  question: 'Can it power my cameras?'
+  rule: '"Yes" or blank. Blank means not stated, never "No".'
+- name: system_poe_ports
+  group: 'System: ports'
+  unit: 'count'
+  type: integer
+  applies_to: KP
+  question: 'How many PoE cameras?'
+- name: system_poe_standard
+  group: 'System: ports'
+  unit: ''
+  type: text
+  applies_to: KP
+  question: '802.3af or 802.3at?'
+- name: system_poe_budget_w
+  group: 'System: ports'
+  unit: 'W'
+  type: number
+  applies_to: KP
+  question: 'Total PoE power?'
+- name: system_usb_ports
+  group: 'System: ports'
+  unit: 'count'
+  type: integer
+  applies_to: KP
+  question: 'How many USB devices?'
+- name: system_mipi_camera_inputs
+  group: 'System: ports'
+  unit: 'count'
+  type: integer
+  applies_to: KP
+  question: 'Can I use MIPI cameras?'
+- name: system_gmsl_camera_inputs
+  group: 'System: ports'
+  unit: 'count'
+  type: integer
+  applies_to: KP
+  question: 'Can I use GMSL cameras?'
+- name: system_can_ports
+  group: 'System: ports'
+  unit: 'count'
+  type: integer
+  applies_to: KP
+  question: 'Can it talk to a vehicle or robot?'
+- name: system_serial_ports
+  group: 'System: ports'
+  unit: 'count'
+  type: integer
+  applies_to: KP
+  question: 'Can I connect RS-232/485 equipment?'
+- name: system_dio_total
+  group: 'System: ports'
+  unit: 'count'
+  type: integer
+  applies_to: KP
+  question: 'Can I wire sensors and relays?'
+- name: system_dio_di
+  group: 'System: ports'
+  unit: 'count'
+  type: integer
+  applies_to: KP
+  question: 'Can I wire sensors and relays?'
+- name: system_dio_do
+  group: 'System: ports'
+  unit: 'count'
+  type: integer
+  applies_to: KP
+  question: 'Can I wire sensors and relays?'
+- name: system_has_hdmi
+  group: 'System: ports'
+  unit: ''
+  type: yes_or_blank
+  applies_to: KP
+  question: 'Can I connect a display?'
+  rule: '"Yes" or blank. Blank means not stated, never "No".'
+- name: system_has_displayport
+  group: 'System: ports'
+  unit: ''
+  type: yes_or_blank
+  applies_to: KP
+  question: 'Can I connect a display?'
+  rule: '"Yes" or blank. Blank means not stated, never "No".'
+- name: system_has_m2
+  group: 'System: ports'
+  unit: ''
+  type: yes_or_blank
+  applies_to: KP
+  question: 'Can I add an SSD or radio?'
+  rule: '"Yes" or blank. Blank means not stated, never "No".'
+- name: system_m2_slots
+  group: 'System: ports'
+  unit: 'count'
+  type: integer
+  applies_to: KP
+  question: 'How many?'
+- name: system_m2_details
+  group: 'System: ports'
+  unit: ''
+  type: text
+  applies_to: KP
+  question: 'Which keys and sizes?'
+- name: system_minipcie_slots
+  group: 'System: ports'
+  unit: 'count'
+  type: integer
+  applies_to: KP
+  question: 'Can I add a mini-PCIe card?'
+- name: system_pcie_max_gen
+  group: 'System: ports'
+  unit: 'generation'
+  type: integer
+  applies_to: KP
+  question: 'Which PCIe generation?'
+- name: system_has_sim_slot
+  group: 'System: ports'
+  unit: ''
+  type: yes_or_blank
+  applies_to: KP
+  question: 'Can I add a SIM?'
+  rule: '"Yes" or blank. Blank means not stated, never "No".'
+- name: system_has_sd_card
+  group: 'System: ports'
+  unit: ''
+  type: yes_or_blank
+  applies_to: KP
+  question: 'Is there an SD card slot?'
+  rule: '"Yes" or blank. Blank means not stated, never "No".'
+- name: system_has_wifi_bt
+  group: 'System: ports'
+  unit: ''
+  type: yes_or_blank
+  applies_to: KP
+  question: 'Is Wi-Fi/Bluetooth listed?'
+  rule: '"Yes" or blank. Blank means not stated, never "No".'
+- name: system_cellular
+  group: 'System: ports'
+  unit: ''
+  type: category
+  applies_to: KP
+  question: '4G or 5G?'
+
+# --- System: storage, power, environment, mechanical, software ---
+- name: system_storage_gb
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: 'GB'
+  type: number
+  applies_to: KP
+  question: 'How much storage is included?'
+- name: system_drive_bays_2_5in
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: 'count'
+  type: integer
+  applies_to: KP
+  question: 'Can I add drives for recording?'
+- name: system_input_voltage_min_v
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: 'V'
+  type: number
+  applies_to: KP
+  question: 'Will it run from my supply or vehicle?'
+- name: system_input_voltage_max_v
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: 'V'
+  type: number
+  applies_to: KP
+  question: 'Will it run from my supply or vehicle?'
+- name: system_power_max_w
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: 'W'
+  type: number
+  applies_to: KP
+  question: 'How big a power supply?'
+  rule: 'Read together with system_power_condition.'
+- name: system_power_condition
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: ''
+  type: text
+  applies_to: KP
+  question: '"without dGPU"'
+- name: system_operating_temp_min_c
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: '°C'
+  type: number
+  applies_to: KP
+  question: 'Can it work outdoors or in a cabinet?'
+- name: system_operating_temp_max_c
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: '°C'
+  type: number
+  applies_to: KP
+  question: 'Can it work outdoors or in a cabinet?'
+  rule: 'Read together with system_operating_temp_condition.'
+- name: system_operating_temp_condition
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: ''
+  type: text
+  applies_to: KP
+  question: 'What limits that range?'
+- name: system_cooling
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: ''
+  type: category
+  applies_to: KP
+  question: 'Is it fanless?'
+- name: system_humidity_min_pct
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: '%'
+  type: number
+  applies_to: KP
+  question: 'Is it suitable for a humid site?'
+  rule: 'Filled only when the PDF prints a range.'
+- name: system_humidity_max_pct
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: '%'
+  type: number
+  applies_to: KP
+  question: 'Is it suitable for a humid site?'
+- name: system_humidity_condition
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: ''
+  type: text
+  applies_to: KP
+  question: 'Is it suitable for a humid site?'
+  rule: 'Conditions printed with the humidity figure.'
+- name: system_ip_rating
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: ''
+  type: text
+  applies_to: KP
+  question: 'Is it dust and water resistant?'
+- name: system_shock_rating
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: ''
+  type: text
+  applies_to: KP
+  question: 'Can it go in a vehicle?'
+- name: system_vibration_rating
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: ''
+  type: text
+  applies_to: KP
+  question: 'Can it go in a vehicle?'
+- name: system_certifications
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: ''
+  type: text
+  applies_to: KP
+  question: 'Does it have CE, FCC, EN50155?'
+- name: system_dim_1_mm
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: 'mm'
+  type: number
+  applies_to: KP
+  question: 'Will it fit? (order as printed; no axis is stated)'
+  rule: 'First number as printed. The PDFs do not say which side is height.'
+- name: system_dim_2_mm
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: 'mm'
+  type: number
+  applies_to: KP
+  question: 'Will it fit? (order as printed; no axis is stated)'
+  rule: 'Second number as printed.'
+- name: system_dim_3_mm
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: 'mm'
+  type: number
+  applies_to: KP
+  question: 'Will it fit? (order as printed; no axis is stated)'
+  rule: 'Third number as printed.'
+- name: system_weight_g
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: 'g'
+  type: number
+  applies_to: KP
+  question: 'How heavy is it?'
+- name: system_mounting
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: ''
+  type: text
+  applies_to: KP
+  question: 'DIN rail or wall?'
+- name: system_application_domains
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: ''
+  type: text
+  applies_to: KP
+  question: 'Is it made for my industry?'
+- name: system_software
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: ''
+  type: text
+  applies_to: KP
+  question: 'Which JetPack version?'
+- name: marketplace_listing
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: ''
+  type: text
+  applies_to: P
+  question: 'Is it listed on the Marketplace?'
+- name: partner_program
+  group: 'System: storage, power, environment, mechanical, software'
+  unit: ''
+  type: text
+  applies_to: P
+  question: 'Is the vendor an NVIDIA partner?'
+
+# --- Bookkeeping ---
+- name: review_flags
+  group: 'Bookkeeping'
+  unit: ''
+  type: text
+  applies_to: MKP
+  question: 'Is there a caution on this product?'
+  rule: 'Cautions raised by the checks. Read before quoting a value.'
+- name: source_pdf
+  group: 'Bookkeeping'
+  unit: ''
+  type: text
+  applies_to: MKP
+  question: 'Which datasheet is this from?'

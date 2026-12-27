@@ -1,0 +1,88 @@
+# Table labels -> catalog columns. The key is the label as printed in the PDF.
+#   parser:   which function in src/normalise.py reads the value
+#   unit:     unit the catalog uses (values are converted to it)
+#   columns:  where the parsed value(s) go
+#   supports: for Yes/No rows that only confirm a count kept in another column
+#   aliases:  other spellings of the same label (add here when a new vendor uses one)
+
+Device Type:            {parser: text, columns: [product_type]}
+Manufacturer:           {parser: text, columns: [vendor], aliases: [Vendor, Brand]}
+Product Line:           {parser: text, columns: [product_line], aliases: [Series]}
+Lifecycle Status:       {parser: text, columns: [lifecycle_status]}
+Compute Platforms:      {parser: text, columns: [compute_platform]}
+Compute Module Families: {parser: text, columns: [module_family]}
+Compute Modules:        {parser: text, columns: [module_name]}
+Marketplace Listings:   {parser: text, columns: [marketplace_listing]}
+Partner Programs:       {parser: text, columns: [partner_program]}
+
+Max AI Performance (TOPS):             {parser: number, unit: TOPS, columns: [module_ai_tops_base]}
+Max AI Performance, Super mode (TOPS): {parser: number, unit: TOPS, columns: [module_ai_tops_super]}
+AI Performance Basis:                  {parser: text, columns: [module_ai_tops_basis]}
+Max FP4 AI Performance (TFLOPS):       {parser: number, unit: TFLOPS, columns: [module_ai_fp4_tflops]}
+Max FP32 TFLOPS:                       {parser: number, unit: TFLOPS, columns: [module_fp32_tflops_base]}
+Max FP32 TFLOPS, Super mode:           {parser: number, unit: TFLOPS, columns: [module_fp32_tflops_super]}
+GPU Architecture: {parser: text, columns: [module_gpu_architecture]}
+GPU CUDA Cores:   {parser: integer, columns: [module_cuda_cores], aliases: [CUDA Cores]}
+Tensor Cores:     {parser: integer, columns: [module_tensor_cores]}
+NVDLA Engines:    {parser: integer, columns: [module_nvdla_engines]}
+CPU Cores:        {parser: integer, columns: [module_cpu_cores]}
+
+Memory:                              {parser: number, unit: GB, columns: [module_memory_gb], aliases: [RAM]}
+Memory Type:                         {parser: text, columns: [module_memory_type]}
+Memory Bandwidth (GB/s):             {parser: number, unit: GB/s, columns: [module_memory_bandwidth_base_gbps]}
+Memory Bandwidth, Super mode (GB/s): {parser: number, unit: GB/s, columns: [module_memory_bandwidth_super_gbps]}
+Power Envelope:                      {parser: range, unit: W, columns: [module_power_base_min_w, module_power_base_max_w]}
+Power Envelope, Super mode:          {parser: range, unit: W, columns: [module_power_super_min_w, module_power_super_max_w]}
+Module Max TTP Temperature:          {parser: number, unit: °C, columns: [module_max_ttp_temp_c]}
+Module Max Junction Temperature:     {parser: number, unit: °C, columns: [module_max_junction_temp_c]}
+Form Factor: {parser: form_factor, unit: mm, columns: [module_form_factor, module_connector_pins, module_length_mm, module_width_mm]}
+
+Ethernet Ports:       {parser: integer, columns: [system_ethernet_ports]}
+Max Ethernet Speed:   {parser: number, unit: Gb/s, columns: [max_ethernet_speed_gbps]}
+SFP/QSFP Ports:       {parser: integer, columns: [system_sfp_qsfp_ports]}
+PoE:                  {parser: yes_only, columns: [system_has_poe]}
+PoE Port Count:       {parser: integer, columns: [system_poe_ports]}
+PoE Standard:         {parser: text, columns: [system_poe_standard]}
+PoE Total Power Budget (W): {parser: number, unit: W, columns: [system_poe_budget_w]}
+USB Ports:            {parser: integer, columns: [system_usb_ports]}
+MIPI Camera Inputs:   {parser: integer, columns: [system_mipi_camera_inputs]}
+GMSL Camera Inputs:   {parser: integer, columns: [system_gmsl_camera_inputs]}
+CAN Bus:              {parser: yes_only, supports: system_can_ports}
+CAN Port Count:       {parser: integer, columns: [system_can_ports]}
+Serial COM:           {parser: yes_only, supports: system_serial_ports}
+Serial Port Count:    {parser: integer, columns: [system_serial_ports]}
+Digital IO:           {parser: yes_only, supports: system_dio_total}
+Digital I/O Channels (Total): {parser: integer, columns: [system_dio_total]}
+Digital Input Channels:  {parser: integer, columns: [system_dio_di]}
+Digital Output Channels: {parser: integer, columns: [system_dio_do]}
+HDMI:                 {parser: yes_only, columns: [system_has_hdmi]}
+DisplayPort:          {parser: yes_only, columns: [system_has_displayport]}
+M.2 Slot:             {parser: yes_only, columns: [system_has_m2]}
+M.2 Slot Count:       {parser: integer, columns: [system_m2_slots]}
+M.2 Slots (Key / Size): {parser: text, columns: [system_m2_details]}
+mPCIe:                {parser: yes_only, supports: system_minipcie_slots}
+Mini-PCIe Slot Count: {parser: integer, columns: [system_minipcie_slots]}
+PCIe Max Generation:  {parser: integer, columns: [system_pcie_max_gen]}
+SIM Slot:             {parser: yes_only, columns: [system_has_sim_slot]}
+SD/TF Card:           {parser: yes_only, columns: [system_has_sd_card]}
+WiFi/Bluetooth:       {parser: yes_only, columns: [system_has_wifi_bt]}
+Cellular:             {parser: text, columns: [system_cellular]}
+
+Onboard Storage:              {parser: number, unit: GB, columns: [system_storage_gb]}
+2.5" Drive Bays:              {parser: integer, columns: [system_drive_bays_2_5in]}
+Power Input:                  {parser: range, unit: V, columns: [system_input_voltage_min_v, system_input_voltage_max_v]}
+Max Power Consumption:        {parser: number, unit: W, columns: [system_power_max_w]}
+Min Operating Temp (device):  {parser: number, unit: °C, columns: [system_operating_temp_min_c]}
+Max Operating Temp (device):  {parser: number, unit: °C, columns: [system_operating_temp_max_c]}
+Operating Temp Condition:     {parser: text, columns: [system_operating_temp_condition]}
+Cooling:                      {parser: text, columns: [system_cooling]}
+Humidity Rating:              {parser: humidity, unit: '%', columns: [system_humidity_min_pct, system_humidity_max_pct, system_humidity_condition]}
+IP Rating:                    {parser: text, columns: [system_ip_rating]}
+Shock Rating:                 {parser: text, columns: [system_shock_rating]}
+Vibration Rating:             {parser: text, columns: [system_vibration_rating]}
+Certifications:               {parser: text, columns: [system_certifications]}
+Dimensions:                   {parser: dimensions, unit: mm, columns: [system_dim_1_mm, system_dim_2_mm, system_dim_3_mm]}
+Weight:                       {parser: number, unit: g, columns: [system_weight_g]}
+Mounting Type:                {parser: text, columns: [system_mounting]}
+Application Domains:          {parser: text, columns: [system_application_domains]}
+SDK Support:                  {parser: text, columns: [system_software]}

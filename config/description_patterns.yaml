@@ -1,0 +1,46 @@
+# Facts read from the description paragraph with regular expressions.
+# Group 1 of the pattern is the value.
+#   - If the table already has a value, the description only checks it.
+#   - If the table has none, the description fills it (method = "description").
+#   also_ok: other column(s) the figure may belong to (descriptions often quote Super mode)
+#   pick: max -> use the largest match, for lines such as "4x25GbE, 5GbE"
+
+- {columns: [part_number], parser: text, pattern: '^[^;.]*?\(P/N ([\w-]+)\)'}
+- {columns: [price_usd], parser: integer, pattern: '\$(\d[\d,]*)'}
+- {columns: [lifecycle_until_year], parser: integer, pattern: 'until (\d{4})'}
+- {columns: [module_name], parser: text, pattern: 'built on the (.+?) module'}
+
+- {columns: [module_ai_tops_base], also_ok: [module_ai_tops_super], parser: number, unit: TOPS, pattern: '(\d[\d,]*) (?:INT8 )?TOPS', default_unit: TOPS}
+- {columns: [module_ai_tops_basis], parser: text, pattern: '(INT8 TOPS(?: \([^)]*\))?)', check: false}
+- {columns: [module_ai_fp4_tflops], parser: number, unit: TFLOPS, pattern: '(\d[\d,]*)(?: FP4 TFLOPS)', default_unit: TFLOPS}
+- {columns: [module_ai_fp4_basis], parser: text, pattern: 'FP4 TFLOPS \((sparse|dense)\)'}
+- {columns: [module_fp16_tflops], parser: number, unit: TFLOPS, pattern: '(\d[\d.,]* [GT]FLOPS)(?: FP16)'}
+- {columns: [module_gpu_architecture], parser: text, pattern: '\b(Maxwell|Pascal|Volta|Ampere|Blackwell)\b'}
+- {columns: [module_cuda_cores], parser: integer, pattern: '(\d[\d,]*)(?: CUDA|-core \w+ GPU)'}
+- {columns: [module_tensor_cores], parser: integer, pattern: '(\d+) Tensor cores'}
+- {columns: [module_cpu_cores], parser: integer, pattern: '(?<!\+ )\b(\d+)-core (?:Cortex|Carmel|Neoverse)'}
+- {columns: [module_cpu_type], parser: text, pattern: '((?:dual-\w+ \+ )?\d+-core (?:Cortex|Carmel|Neoverse)[\w-]*)'}
+
+- {columns: [module_memory_gb], parser: number, unit: GB, pattern: '(\d+ ?GB)(?: LPDDR| memory)'}
+- {columns: [module_memory_type], parser: text, pattern: '(LPDDR\w+)'}
+- {columns: [module_memory_bandwidth_base_gbps], also_ok: [module_memory_bandwidth_super_gbps], parser: number, unit: GB/s, pattern: '([\d.]+ GB/s)'}
+- {columns: [module_power_base_min_w, module_power_base_max_w], also_ok: [module_power_super_min_w, module_power_super_max_w], parser: range, unit: W, pattern: '([\d.]+[–-][\d.]+ ?W)\b'}
+- {columns: [module_connector_pins], parser: integer, pattern: '(\d+)-pin'}
+
+- {columns: [max_ethernet_speed_gbps], parser: number, unit: Gb/s, pick: max, pattern: '(\d+ ?(?:GbE|Gb/s))'}
+- {columns: [system_ethernet_ports], parser: integer, pattern: '(\d+)x? (?:GigE|RJ45)'}
+- {columns: [system_poe_ports], parser: integer, pattern: '(\d+)(?:x \w+)? PoE\b'}
+- {columns: [system_poe_budget_w], parser: number, unit: W, pattern: '(\d+W)(?: total)'}
+- {columns: [system_mipi_camera_inputs], parser: integer, pattern: '(\d+)x [\w-]+ MIPI'}
+- {columns: [system_gmsl_camera_inputs], parser: integer, pattern: '(\d+)x? GMSL'}
+- {columns: [system_dio_total], parser: integer, pattern: '(\d+)x GPIO'}
+- {columns: [system_has_wifi_bt], parser: yes_only, pattern: '(Wi-?Fi)', check: false}
+
+- {columns: [system_storage_gb], parser: number, unit: GB, pattern: '(\d+ ?GB)(?: NVMe)'}
+- {columns: [system_input_voltage_min_v, system_input_voltage_max_v], parser: range, unit: V, pattern: '(\d+[–-]\d+ ?V)'}
+- {columns: [system_power_max_w], parser: number, unit: W, pattern: 'up to (\d+ ?W)(?: without dGPU)'}
+- {columns: [system_power_condition], parser: text, pattern: 'up to \d+ ?W (without dGPU)'}
+- {columns: [system_operating_temp_min_c, system_operating_temp_max_c], parser: range, unit: °C, pattern: '(-?\d+(?: to |~)\+?-?\d+ ?°?C)\b'}
+- {columns: [system_cooling], parser: text, pattern: '\b([Ff]anless)\b'}
+- {columns: [system_ip_rating], parser: text, pattern: '\b(IP\d\d)\b'}
+- {columns: [system_dim_1_mm, system_dim_2_mm, system_dim_3_mm], parser: dimensions, unit: mm, pattern: '([\d.]+ x [\d.]+ x [\d.]+ mm)'}

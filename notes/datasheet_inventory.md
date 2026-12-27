@@ -200,7 +200,7 @@ Several variants in one PDF, merged cells, footnotes, multi-column pages and sca
 | Column | Unit | Data type | Applies to | Filled | Question it helps answer |
 |---|---|---|---|---|---|
 | product_name | - | text | M K P | 20 | Which product is this? |
-| vendor | - | text | M K P | 20 | Who makes it? (from the Manufacturer row, or the file name for NVIDIA) |
+| vendor | - | text | M K P | 20 | Who makes it? (Manufacturer row, or derived for NVIDIA) |
 | product_line | - | text | P | 5 | Which series is it in? |
 | product_type | - | category | M K P | 20 | Do I need a module, a kit or a finished system? |
 | product_type_basis | - | stated / derived | M K P | 20 | Did the datasheet say so, or did our rule? |
@@ -315,7 +315,7 @@ Several variants in one PDF, merged cells, footnotes, multi-column pages and sca
 - **All 77 table attributes have a home.** Nothing is dropped.
 - **Description text** is used in two ways: to fill a value the table lacks (Sources marks it `description`), and to check the table value. Table values always win, and mismatches are flagged.
 - **Module facts are not copied into partner rows.** The J2012 row will not gain CUDA cores from the Xavier NX sheet, because its own PDF does not state them. The agent can follow `module_name` to the module row and cite both PDFs.
-- **Vendor from the file name** is a derived value. NVIDIA PDFs have no Manufacturer row, so Sources will mark the method as `filename` instead of claiming a table row.
+- **Vendor for NVIDIA products is derived.** Those PDFs have no Manufacturer row, so the vendor is the first word of Compute Platforms ("NVIDIA Jetson"). Sources marks it as `derived` and cites the page.
 
 ## 6. Suggested changes to the original plan
 
@@ -327,4 +327,4 @@ Several variants in one PDF, merged cells, footnotes, multi-column pages and sca
 - The brief asks us to explain **why** each piece of information was picked. The "Question it helps answer" column does this, and the README should summarise it.
 - The brief requires the generated Excel catalog to be in the GitHub repo. The PDFs are not needed. `.gitignore` excludes the PDFs and zip, not the catalog.
 - The brief describes the catalog as one row per product with exact values to filter and compare. `Products` is built that way.
-- The columns above come to 94 in total, counting each min/max pair separately. Key columns go first and the header row is frozen, so the sheet stays usable.
+- The columns above come to 94 in total (95 as built: `system_humidity_condition` was added so "@ 40 °C" is not lost), counting each min/max pair separately. Key columns go first and the header row is frozen, so the sheet stays usable.
