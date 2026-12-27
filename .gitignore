@@ -1,0 +1,13 @@
+# Input datasheets are never committed
+*.pdf
+*.zip
+datasheets/
+
+# Local files
+.DS_Store
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
